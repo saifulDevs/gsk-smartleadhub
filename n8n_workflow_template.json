@@ -1,0 +1,90 @@
+{
+  "name": "GSK SmartLeadHub - Lead Sync Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-sync",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "node-webhook-lead-sync",
+      "name": "Webhook Lead Sync"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "phone",
+              "name": "Phone Number",
+              "value": "={{ $json.body.phone_number }}",
+              "type": "string"
+            },
+            {
+              "id": "officer",
+              "name": "Assigned Officer",
+              "value": "={{ $json.body.assigned_officer_name }}",
+              "type": "string"
+            },
+            {
+              "id": "officer_phone",
+              "name": "Officer Phone",
+              "value": "={{ $json.body.assigned_officer_phone }}",
+              "type": "string"
+            },
+            {
+              "id": "arrival_time",
+              "name": "Lead Arrival Time",
+              "value": "={{ $json.body.lead_arrival_time }}",
+              "type": "string"
+            },
+            {
+              "id": "response_time",
+              "name": "Response Time (ms)",
+              "value": "={{ $json.body.response_time_ms }}",
+              "type": "number"
+            },
+            {
+              "id": "auto_reply",
+              "name": "Auto Reply Message",
+              "value": "={{ $json.body.auto_reply_message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "node-format-data",
+      "name": "Format Lead Fields"
+    }
+  ],
+  "connections": {
+    "Webhook Lead Sync": {
+      "main": [
+        [
+          {
+            "node": "Format Lead Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
